@@ -1,4 +1,4 @@
-1. ### 普通方式（这样会导致每写一条数据，都会创建一个connection）
+- ### 普通方式（这样会导致每写一条数据，都会创建一个connection）
 ```scala
 sparkStream.foreachRDD { rdd =>
   rdd.foreach { record =>
@@ -8,7 +8,7 @@ sparkStream.foreachRDD { rdd =>
   }
 }
 ```
-2. ### partition 方式
+- ### partition（一个RDD分区创建一个连接）
 ```scala
 sparkStream.foreachRDD { rdd =>
   rdd.foreachPartition { partitionOfRecords =>
@@ -18,7 +18,7 @@ sparkStream.foreachRDD { rdd =>
   }
 }
 ```
-3. ### 连接池重用
+- ### 连接池（多个RDD之间可以用重用）
 ```scala
 sparkStream.foreachRDD { rdd =>
   rdd.foreachPartition { partitionOfRecords =>
