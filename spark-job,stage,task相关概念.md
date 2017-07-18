@@ -1,6 +1,31 @@
-
-- job : 所谓 `job`，就是由一个 `rdd` 的 `action` 触发的动作；可以简单的理解为，当执行一个 `rdd` 的 `action` 的时候，会生成一个 `job`。
-- stage : `stage` 是一个 `job` 的组成单位，一个 `job` 会被切分成一个或一个以上的 `stage`，然后各个 `stage` 会按照执行顺序依次执行。
-- task : `stage` 下的一个任务执行单元，一般来说，一个 `rdd` 有多少个 `partition`，就会有多少个 `task`，因为每一个 `task` 只是处理一个 `partition` 上的数据。
-
-[参考博客](https://www.zybuluo.com/xiaop1987/note/76737)
+1. ### 普通方式（这样会导致每写一条数据，都会创建一个connection）
+```scala
+sparkStream.foreachRDD { rdd =>
+  rdd.foreach { record =>
+    val connection = createNewConnection()
+    connection.send(record)
+    connection.close()
+  }
+}
+```
+2. ### partition 方式
+```scala
+sparkStream.foreachRDD { rdd =>
+  rdd.foreachPartition { partitionOfRecords =>
+    val connection = createNewConnection()
+    partitionOfRecords.foreach(record => connection.send(record))
+    connection.close()
+  }
+}
+```
+3. ### 连接池重用
+```scala
+sparkStream.foreachRDD { rdd =>
+  rdd.foreachPartition { partitionOfRecords =>
+    val connection = ConnectionPool.getConnection() // ConnectionPool是一个静态的,延迟初始化的连接池
+    partitionOfRecords.foreach(record => connection.send(record))
+    ConnectionPool.returnConnection(connection)  // 返回到池中 以便别人使用  
+  }
+}
+```
+参考博客：[http://www.thebigdata.cn/HBase/15023.html](http://www.thebigdata.cn/HBase/15023.html)
