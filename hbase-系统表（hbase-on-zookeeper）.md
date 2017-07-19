@@ -1,5 +1,5 @@
 ### hbase 系统表
-> 1. hbase命名空间 `此命名空间保存了所有hbase的系统表`
+> 1. hbase命名空间 `保存了所有hbase的系统表`
 ```sh
 hbase(main):009:0> list_namespace_tables 'hbase'
 TABLE                                                                                                                                         
@@ -7,7 +7,7 @@ meta
 namespace                                                                                                                                     
 2 row(s) in 0.0270 seconds
 ```
-> 2. hbase:namespace `存储了hbase中的所有namespace的信息`
+> 2. hbase:namespace `保存了所有namespace的信息`
 ```sh
 hbase(main):010:0> scan 'hbase:namespace'
 ROW                                  COLUMN+CELL                                                                                              
@@ -16,7 +16,7 @@ ROW                                  COLUMN+CELL
  hbase                               column=info:d, timestamp=1497876341511, value=\x0A\x05hbase                                              
 3 row(s) in 0.0980 seconds
 ```
-> 3. hbase:meta `存储了hbase中所有的region的信息，包括rowkey范围，region所在的regionserver的地址`
+> 3. hbase:meta `保存了所有的region的信息（rowkey范围，region所在的regionserver的地址等）`
 ```sh
 hbase(main):011:0> scan 'hbase:meta'
 ROW                                  COLUMN+CELL                                                                                              
