@@ -95,5 +95,42 @@ jps
 12140 NameNode
 12271 DataNode
 ```
-> 到此为止，我们的单机版 `hadoop` 已经安装成功了。
+> 到此为止，我们的单机版 `hadoop` 已经安装成功了，我们可以通过 `http://192.168.1.204:50070` 来访问查看。。
+6. 配置 `yarn` 资源管理器：
+ 1. 修改配置文件：
+> 资源管理器配置主要涉及到2个文件（mapred-site.xml，yarn-site.xml）：
+```bash
+# mapred-site.xml
+<configuration>
+    <property>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+    </property>
+</configuration>
 
+# yarn-site.xml
+<configuration>
+    <property>
+        <name>yarn.nodemanager.aux-services</name>
+        <value>mapreduce_shuffle</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.env-whitelist</name>
+      <value>JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME</value>
+    </property>
+</configuration>
+```
+ 2. 启动 `yarn` 资源管理器：
+```bash 
+$HADOOP_HOME/sbin/start-yarn.sh
+```
+ 3. 查看 `java` 进程，验证是否启动成功：
+```bash
+jps
+12436 SecondaryNameNode
+12804 ResourceManager
+12919 NodeManager
+12140 NameNode
+13213 Jps
+```
+> 到此为止，我们的 `yarn` 资源管理器也配置好了，我们可以通过 `http://192.168.1.204:8088` 来访问查看。
