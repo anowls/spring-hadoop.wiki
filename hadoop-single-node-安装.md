@@ -80,6 +80,14 @@ export JAVA_HOME=/opt/jdk1.8.0_131
         <name>dfs.replication</name>
         <value>1</value>
     </property>
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>/home/hadoop/namenode</value>
+    </property>
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>/home/hadoop/datanode</value>
+    </property>
 </configuration>
 ```
  4. 格式化 `namenode` 并启动 `hadoop`：
