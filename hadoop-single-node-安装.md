@@ -25,17 +25,17 @@ yum install -y vim wget lrzsz psmisc
 至此我们就已经配置好了一个环境，接下来我们就可以安装 `hadoop` 集群了。
 
 ### 安装 `hadoop` 集群
-1. 软件准备：
+- 软件准备：
 ```bash
 /home/hadoop/hadoop-2.8.0.tar.gz
 /home/hadoop/jdk-8u131-linux-x64.tar.gz
 ```
-2. 新建 `hadoop` 用户组和 `hadoop` 用户：
+- 新建 `hadoop` 用户组和 `hadoop` 用户：
 ```bash
 groupadd hadoop
 useradd hadoop -groot -Ghadoop
 ```
-3. 安装并配置 `jdk`：
+- 安装并配置 `jdk`：
  1. 解压：
 ```bash
 tar zxvf /home/hadoop/jdk-8u131-linux-x64.tar.gz -C /opt
@@ -45,12 +45,12 @@ tar zxvf /home/hadoop/jdk-8u131-linux-x64.tar.gz -C /opt
 export JAVA_HOME=/opt/jdk1.8.0_131
 export PATH=$PATH:$JAVA_HOME/bin
 ```
-4. 配置 `ssh` 免密钥方式登录：
+- 配置 `ssh` 免密钥方式登录：
 ```bash
 ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ```
-5. 安装 `hadoop`：
+- 安装 `hadoop`：
 > 其实 `hadoop` 安装时比较简单的；跟 `java` 一样，我们需要做的只是解压和配置环境变量。而 `hadoop` 配置的话是比较复杂的，我们首先来安装个单机版的。
  1. 解压：
 ```bash
@@ -95,8 +95,9 @@ jps
 12140 NameNode
 12271 DataNode
 ```
-> 到此为止，我们的单机版 `hadoop` 已经安装成功了，我们可以通过 `http://192.168.1.204:50070` 来访问查看。。
-6. 配置 `yarn` 资源管理器：
+> 到此为止，我们的单机版 `hadoop` 已经安装成功了，我们可以通过 `http://192.168.1.204:50070` 来访问查看。
+- 配置 `yarn` 资源管理器：
+
  1. 修改配置文件：
 > 资源管理器配置主要涉及到2个文件（mapred-site.xml，yarn-site.xml）：
 ```bash
