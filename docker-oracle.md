@@ -20,7 +20,7 @@ Server:
  Built:           Mon Jul  3 16:02:02 2017
  OS/Arch:         linux/amd64
 ```
-3. `oracle` 版本：
+3. `oracle` 版本：oracle-12c
 
 ### 安装步骤
 - 
